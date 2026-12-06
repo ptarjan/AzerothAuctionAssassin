@@ -210,7 +210,7 @@ class Alerts(QThread):
                     item_embed = create_embed(
                         f"{mega_data.REGION} SNIPE FOUND!", desc, chunk
                     )
-                    mega_data.send_discord_embed(item_embed)
+                    mega_data.send_discord_embed(item_embed, mention=True)
 
         def check_token_price():
             try:

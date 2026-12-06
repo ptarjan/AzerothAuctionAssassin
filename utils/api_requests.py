@@ -5,7 +5,7 @@ from utils.version import AAA_VERSION
 
 
 ## DISCORD API CALLS ##
-def send_embed_discord(embed, webhook_url):
+def send_embed_discord(embed, webhook_url, mention_id=None):
     # Send message
     """Send an embed message to a specified Discord webhook URL.
     Parameters:
@@ -19,7 +19,12 @@ def send_embed_discord(embed, webhook_url):
         - Catches exceptions related to request errors."""
     try:
         print(f"sending embed to discord...")
-        req = requests.post(webhook_url, json={"embeds": [embed]})
+        payload = {"embeds": [embed]}
+        if mention_id:
+            # Discord only notifies for mentions in content, never in an embed
+            payload["content"] = f"<@{mention_id}> {embed.get('title', '')}".strip()
+            payload["allowed_mentions"] = {"users": [mention_id]}
+        req = requests.post(webhook_url, json=payload)
         if req.status_code != 204 and req.status_code != 200:
             print(f"Failed to send embed to discord: {req.status_code} - {req.text}")
             req.raise_for_status()  # Raise an exception for non-2xx status codes

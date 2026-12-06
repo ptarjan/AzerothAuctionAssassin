@@ -971,5 +971,6 @@ class MegaData:
     def send_discord_message(self, message):
         send_discord_message(message, self.WEBHOOK_URL)
 
-    def send_discord_embed(self, embed):
-        send_embed_discord(embed, self.WEBHOOK_URL)
+    def send_discord_embed(self, embed, mention=False):
+        mention_id = os.getenv("DISCORD_MENTION_ID") if mention else None
+        send_embed_discord(embed, self.WEBHOOK_URL, mention_id)
